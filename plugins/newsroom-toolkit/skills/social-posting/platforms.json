@@ -1,0 +1,9 @@
+{
+  "_note": "Limits change. Last checked December 2026 against platform docs and scheduling-tool references. Update here when a platform changes.",
+  "x":         { "name": "X (free account)", "limit": 280,  "count": "x-weighted", "link_cost": 23, "hashtags_max": 2 },
+  "threads":   { "name": "Threads",          "limit": 500,  "count": "chars",      "hashtags_max": 1 },
+  "bluesky":   { "name": "Bluesky",          "limit": 300,  "count": "graphemes",  "hashtags_max": 3 },
+  "instagram": { "name": "Instagram",        "limit": 2200, "count": "chars",      "hashtags_max": 5, "preview_chars": 125 },
+  "facebook":  { "name": "Facebook",         "limit": 63206,"count": "chars",      "hashtags_max": 3, "preview_chars": 125 },
+  "linkedin":  { "name": "LinkedIn",         "limit": 3000, "count": "chars",      "hashtags_max": 3, "preview_chars": 210 }
+}
