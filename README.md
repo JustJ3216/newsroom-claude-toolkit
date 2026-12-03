@@ -17,7 +17,7 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 | [Social posting](plugins/newsroom-toolkit/skills/social-posting/SKILL.md) | Posts or schedules editor-approved posts exactly as approved through the newsroom's connected tool, and logs each one. Refuses anything without a recorded approval | Ready |
 | [Accountability ledger](plugins/newsroom-toolkit/skills/accountability-ledger/SKILL.md) | A Said / Did / Result / Gap promise tracker for officials, with a source for every claim and a recorded chance to respond. Builds a web page; refuses entries missing sources or right of reply | Ready |
 
-**Languages:** every skill works in the newsroom's language and treats translation as a separate step a fluent editor approves. The Monthly Dispatch prints its labels in English or Spanish, and more languages are one file away ([help wanted](../../issues)).
+**Languages:** every skill works in the newsroom's language and treats translation as a separate step a fluent editor approves. The Monthly Dispatch prints its labels in English, Spanish or Portuguese, and more languages are one file away ([help wanted](../../issues)).
 
 ## Install
 

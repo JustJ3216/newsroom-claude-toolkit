@@ -15,7 +15,7 @@ It's built from stories the newsroom **has already published**. This skill never
    - Publication name, website, and the edition's name (default "Monthly Dispatch")
    - Volume and number: No. 1 is the first edition; count up monthly
    - Paper size: US Letter (default) or A4 (set `"page_size": "A4"` in `edition.json`)
-   - Language: English (default) or Spanish (`"language": "es"`). Printed labels such as "Inside" and "Also This Month" come from `templates/strings.json`; add a language there. For two languages, build two editions.
+   - Language: English (default), Spanish (`"language": "es"`) or Portuguese (`"language": "pt"`). Printed labels such as "Inside" and "Also This Month" come from `templates/strings.json`; add a language there. For two languages, build two editions.
    - Accent colour and kicker colour, if they have brand colours
    - Where the month's published stories live: a website news page, a folder of files, a CMS export
    - Back-page sections they want: how you report, how you're funded, where to follow, corrections

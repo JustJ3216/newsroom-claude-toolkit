@@ -17,5 +17,14 @@
     "also_this_month": "También este mes",
     "this_month": "Este mes",
     "full_story_online": "Nota completa y fuentes en línea"
+  },
+  "pt": {
+    "edition_title": "Resumo Mensal",
+    "volume": "Vol.",
+    "number": "N.º",
+    "inside": "Nesta edição",
+    "also_this_month": "Também neste mês",
+    "this_month": "Neste mês",
+    "full_story_online": "Reportagem completa e fontes on-line"
   }
 }
