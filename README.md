@@ -10,10 +10,10 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 
 | Skill | What it does | Status |
 | --- | --- | --- |
-| [Monthly Dispatch](plugins/newsroom-toolkit/skills/monthly-dispatch/SKILL.md) | Turns a month of published stories into a cheap-to-print PDF edition with QR codes to the full stories, plus a flip-book video for social media | v0.1 |
-| Story to social | One article into platform-ready posts | Planned ([help wanted](../../issues)) |
-| Sourcing check | Pre-publish checklist for attribution, quotes and claims | Planned |
-| Article summaries | Short summaries with a required editor-approval step | Planned |
+| [Monthly Dispatch](plugins/newsroom-toolkit/skills/monthly-dispatch/SKILL.md) | Turns a month of published stories into a cheap-to-print PDF edition (US Letter or A4) with QR codes to the full stories, plus a flip-book video for social media | Ready |
+| [Story to social](plugins/newsroom-toolkit/skills/story-to-social/SKILL.md) | Turns one published story into post drafts for X, Threads, Bluesky, Instagram, Facebook and LinkedIn, with a checker for each platform's limits | Ready |
+| [Sourcing check](plugins/newsroom-toolkit/skills/sourcing-check/SKILL.md) | Lists every claim, number and quote in a draft, shows which are sourced, and flags who needs a chance to respond. Flags only, never rewrites | Ready |
+| Article summaries | Short summaries with a required editor-approval step | Planned ([help wanted](../../issues)) |
 
 ## Install
 
@@ -30,7 +30,7 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 2. Zip the skill folder you want, for example `plugins/newsroom-toolkit/skills/monthly-dispatch`.
 3. Upload the zip in the Skills section of Claude's settings.
 
-Then ask Claude something like *"Build this month's Monthly Dispatch from our published stories."*
+Then ask Claude something like *"Build this month's Monthly Dispatch from our published stories,"* *"Write social posts for this story,"* or *"Run a sourcing check on this draft."*
 
 ## Try the example
 
