@@ -1,0 +1,10 @@
+{
+  "name": "newsroom-toolkit",
+  "version": "0.1.0",
+  "description": "Skills that help small newsrooms turn published reporting into print editions, summaries and social posts.",
+  "author": { "name": "Joseph Jackson", "url": "https://github.com/JustJ3216" },
+  "homepage": "https://github.com/JustJ3216/newsroom-claude-toolkit",
+  "repository": "https://github.com/JustJ3216/newsroom-claude-toolkit",
+  "license": "MIT",
+  "keywords": ["journalism", "newsroom", "local news", "print", "claude-skills"]
+}

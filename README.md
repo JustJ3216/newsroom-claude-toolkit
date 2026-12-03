@@ -1,0 +1,59 @@
+# Newsroom Claude Toolkit
+
+Free [Claude](https://claude.ai) skills for small and local newsrooms.
+
+Local newsrooms run on a handful of people. This toolkit gives them Claude skills for the production work that eats their week, so more of their time goes to reporting. Every skill works only from reporting the newsroom has already published, and nothing goes out without an editor's approval.
+
+It was built at [Florida Man News Network](https://floridamannewsnetwork.com), an independent Florida newsroom, and generalized so any newsroom can use it.
+
+## Skills
+
+| Skill | What it does | Status |
+| --- | --- | --- |
+| [Monthly Dispatch](plugins/newsroom-toolkit/skills/monthly-dispatch/SKILL.md) | Turns a month of published stories into a cheap-to-print PDF edition with QR codes to the full stories, plus a flip-book video for social media | v0.1 |
+| Story to social | One article into platform-ready posts | Planned ([help wanted](../../issues)) |
+| Sourcing check | Pre-publish checklist for attribution, quotes and claims | Planned |
+| Article summaries | Short summaries with a required editor-approval step | Planned |
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add JustJ3216/newsroom-claude-toolkit
+/plugin install newsroom-toolkit@newsroom-claude-toolkit
+```
+
+**Claude apps (web, desktop)**
+
+1. Download this repo (green **Code** button → **Download ZIP**).
+2. Zip the skill folder you want, for example `plugins/newsroom-toolkit/skills/monthly-dispatch`.
+3. Upload the zip in the Skills section of Claude's settings.
+
+Then ask Claude something like *"Build this month's Monthly Dispatch from our published stories."*
+
+## Try the example
+
+The Monthly Dispatch skill ships with a made-up newsroom, the Riverbend Ledger, so you can see the output before using your own stories:
+
+```
+pip install weasyprint markdown qrcode pypdf
+cd plugins/newsroom-toolkit/skills/monthly-dispatch
+python3 scripts/build_edition.py example/edition.json
+```
+
+The PDF lands in `example/out/`.
+
+## Principles
+
+- **Published facts only.** Skills condense, format and distribute reporting. They don't report, guess or fill gaps.
+- **An editor approves everything** before it's printed, posted or published.
+- **Cheap to run.** Plain files, free tools, and print layouts that are cheap to copy.
+
+## Contributing
+
+Newsrooms, reporters and developers are all welcome. You don't need to write code: a clearly written workflow from your own newsroom can become a skill. See [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labeled [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
+## License
+
+[MIT](LICENSE). Free to use, change and share.

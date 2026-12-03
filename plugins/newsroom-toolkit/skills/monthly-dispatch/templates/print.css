@@ -1,0 +1,65 @@
+/* Monthly Dispatch print styles — US Letter, cheap to print, black ink first.
+   build_edition.py replaces --accent-default, --kicker-default and PUBLICATION_NAME. */
+
+@page {
+  size: Letter;
+  margin: 0.6in 0.6in 0.7in;
+  @bottom-left { content: "PUBLICATION_NAME"; font: 8pt Georgia, serif; color: #555; }
+  @bottom-right { content: counter(page); font: 8pt Georgia, serif; color: #555; }
+}
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root { --accent: --accent-default; --kicker: --kicker-default; }
+
+html { font: 10pt/1.42 Georgia, "Times New Roman", serif; color: #111; }
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.15; margin: 0; }
+p { margin: 0 0 0.6em; orphans: 3; widows: 3; }
+a { color: inherit; text-decoration: none; }
+
+/* Cover */
+.cover { page-break-after: always; }
+.masthead { text-align: center; border-bottom: 3px solid #111; padding-bottom: 8pt; }
+.masthead h1 { font-size: 40pt; letter-spacing: -0.5pt; text-transform: uppercase; }
+.masthead .edition { font: 600 14pt "Helvetica Neue", Arial, sans-serif; margin: 4pt 0 2pt; letter-spacing: 2pt; text-transform: uppercase; }
+.masthead .issue { font-size: 9pt; color: #444; margin: 0; }
+.cover-lead { border-bottom: 1.5pt solid var(--accent); padding: 18pt 0 14pt; }
+.cover-lead h2 { font-size: 28pt; margin: 4pt 0 8pt; }
+.cover-lead .dek { font-size: 13pt; color: #333; }
+.contents { padding-top: 12pt; }
+.contents h3 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1pt; margin-bottom: 6pt; }
+.contents ol { list-style: none; padding: 0; margin: 0; }
+.contents li { border-bottom: 0.5pt solid #ccc; padding: 4pt 0; font-size: 10.5pt; }
+.contents a::after { content: leader(".") target-counter(attr(href), page); }
+.front-note { margin-top: 16pt; padding: 10pt 12pt; border: 0.75pt solid #111; }
+.front-note h2, .front-note h3 { font-size: 12pt; margin-bottom: 6pt; }
+
+/* Stories */
+.story { page-break-before: always; }
+.story-head { border-bottom: 1.5pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 10pt; }
+.story-head h2 { font-size: 22pt; margin: 2pt 0 6pt; }
+.kicker { font: 700 8.5pt "Helvetica Neue", Arial, sans-serif; color: var(--kicker); text-transform: uppercase; letter-spacing: 1pt; margin: 0; }
+.dek { font-size: 12pt; color: #333; font-style: italic; }
+.byline { font: 8.5pt "Helvetica Neue", Arial, sans-serif; color: #555; margin: 0; }
+.story-qr { float: right; width: 26mm; margin: 0 0 6pt 10pt; text-align: center; font: 7pt "Helvetica Neue", Arial, sans-serif; color: #444; }
+.story-qr span { display: block; margin-top: 2pt; }
+.qr { display: block; margin: 0 auto; }
+.story-body { columns: 2; column-gap: 18pt; }
+.story-body h2, .story-body h3 { font-size: 11pt; margin: 8pt 0 4pt; break-after: avoid; }
+.story-body blockquote { margin: 6pt 0; padding: 6pt 8pt; border-left: 2pt solid var(--accent); background: #f6f6f6; break-inside: avoid; }
+.story-body table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 6pt 0; break-inside: avoid; }
+.story-body th, .story-body td { border: 0.5pt solid #999; padding: 3pt 4pt; text-align: left; vertical-align: top; }
+.story-body th { background: #eee; }
+
+/* Also This Month */
+.digest { page-break-before: always; }
+.digest > h2 { font-size: 20pt; border-bottom: 1.5pt solid var(--accent); padding-bottom: 6pt; margin-bottom: 10pt; }
+.digest h3 { font-size: 11pt; margin: 10pt 0 3pt; }
+.digest { columns: 2; column-gap: 18pt; }
+.digest > h2 { column-span: all; }
+
+/* Back page */
+.back { page-break-before: always; }
+.back h2 { font-size: 14pt; border-bottom: 1.5pt solid var(--accent); padding-bottom: 4pt; margin: 12pt 0 6pt; }
+.back-qrs { display: flex; gap: 18pt; justify-content: center; margin-top: 18pt; }
+.back-qr { margin: 0; text-align: center; font: 8pt "Helvetica Neue", Arial, sans-serif; }
+.back-qr figcaption { margin-top: 3pt; }

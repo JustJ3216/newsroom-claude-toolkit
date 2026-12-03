@@ -1,0 +1,20 @@
+{
+  "publication": "Riverbend Ledger",
+  "edition_title": "Monthly Dispatch",
+  "volume": 1,
+  "number": 1,
+  "month": "October 2026",
+  "site_url": "riverbendledger.example",
+  "colors": { "accent": "#b8902f", "kicker": "#b22222" },
+  "front": "front.md",
+  "lead_stories": [
+    { "file": "stories/bridge-repairs.md", "url": "https://riverbendledger.example/news/bridge-repairs" },
+    { "file": "stories/library-hours.md", "url": "https://riverbendledger.example/news/library-hours" }
+  ],
+  "digest": "digest.md",
+  "back": "back.md",
+  "back_qr": [
+    { "label": "All our stories", "url": "https://riverbendledger.example/news" },
+    { "label": "Support local news", "url": "https://riverbendledger.example/support" }
+  ]
+}
