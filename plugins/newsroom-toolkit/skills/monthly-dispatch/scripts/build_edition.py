@@ -29,6 +29,8 @@ except ImportError as exc:  # pragma: no cover
 HERE = pathlib.Path(__file__).resolve().parent
 TEMPLATES = HERE.parent / "templates"
 MD_EXT = ["extra", "sane_lists", "smarty"]
+# edition.json "page_size" values (case-insensitive) -> CSS @page size
+PAGE_SIZES = {"letter": "Letter", "us letter": "Letter", "a4": "A4"}
 
 
 def esc(text):
@@ -93,7 +95,12 @@ def build(edition_path, html_only=False):
     site = ed.get("site_url", "")
     colors = ed.get("colors", {})
 
+    page_size = PAGE_SIZES.get(str(ed.get("page_size", "Letter")).strip().lower())
+    if not page_size:
+        sys.exit(f'page_size must be one of: {", ".join(sorted(set(PAGE_SIZES.values())))}')
+
     css = (TEMPLATES / "print.css").read_text(encoding="utf-8")
+    css = css.replace("PAGE_SIZE", page_size)
     css = css.replace("--accent-default", colors.get("accent", "#b8902f"))
     css = css.replace("--kicker-default", colors.get("kicker", "#b22222"))
     css = css.replace("PUBLICATION_NAME", pub.replace('"', "'"))

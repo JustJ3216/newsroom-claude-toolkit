@@ -1,6 +1,6 @@
 ---
 name: monthly-dispatch
-description: Build a newsroom's monthly print edition — the month's published stories condensed into a cheap-to-print US Letter PDF with QR codes to the full stories online, a flip-book video for social media, and the posts that announce it. Use when a small or local newsroom wants a monthly print or PDF roundup of its reporting.
+description: Build a newsroom's monthly print edition — the month's published stories condensed into a cheap-to-print Letter or A4 PDF with QR codes to the full stories online, a flip-book video for social media, and the posts that announce it. Use when a small or local newsroom wants a monthly print or PDF roundup of its reporting.
 ---
 
 # Monthly Dispatch
@@ -14,6 +14,7 @@ It's built from stories the newsroom **has already published**. This skill never
 1. Ask the editor (once, then save the answers in their `edition.json` for next month):
    - Publication name, website, and the edition's name (default "Monthly Dispatch")
    - Volume and number: No. 1 is the first edition; count up monthly
+   - Paper size: US Letter (default) or A4 (set `"page_size": "A4"` in `edition.json`)
    - Accent colour and kicker colour, if they have brand colours
    - Where the month's published stories live: a website news page, a folder of files, a CMS export
    - Back-page sections they want: how you report, how you're funded, where to follow, corrections
@@ -22,7 +23,7 @@ It's built from stories the newsroom **has already published**. This skill never
 
 ## Format rules (defaults; the editor can change any of them)
 
-- US Letter PDF, about 12–16 pages, so a copy shop or office printer can run it cheaply.
+- US Letter or A4 PDF, about 12–16 pages, so a copy shop or office printer can run it cheaply.
 - Cover: masthead, the lead story's headline and dek, a contents list with page numbers (the build fills them in), and an optional note from the editor.
 - Lead stories (about 4–10): each condensed to 600–1,100 words with a kicker, headline, dek and byline. Keep the facts, quotes and numbers exactly as published. No source lists in print; the QR code goes to the full story online.
 - Everything else from the month goes in **Also This Month**: a heading, 2–3 sentences, and the story's web address.

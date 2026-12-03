@@ -1,8 +1,9 @@
-/* Monthly Dispatch print styles — US Letter, cheap to print, black ink first.
-   build_edition.py replaces --accent-default, --kicker-default and PUBLICATION_NAME. */
+/* Monthly Dispatch print styles — cheap to print, black ink first.
+   build_edition.py replaces PAGE_SIZE (Letter or A4), --accent-default,
+   --kicker-default and PUBLICATION_NAME. */
 
 @page {
-  size: Letter;
+  size: PAGE_SIZE;
   margin: 0.6in 0.6in 0.7in;
   @bottom-left { content: "PUBLICATION_NAME"; font: 8pt Georgia, serif; color: #555; }
   @bottom-right { content: counter(page); font: 8pt Georgia, serif; color: #555; }
