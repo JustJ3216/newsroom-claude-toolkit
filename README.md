@@ -13,7 +13,10 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 | [Monthly Dispatch](plugins/newsroom-toolkit/skills/monthly-dispatch/SKILL.md) | Turns a month of published stories into a cheap-to-print PDF edition (US Letter or A4) with QR codes to the full stories, plus a flip-book video for social media | Ready |
 | [Story to social](plugins/newsroom-toolkit/skills/story-to-social/SKILL.md) | Turns one published story into post drafts for X, Threads, Bluesky, Instagram, Facebook and LinkedIn, with a checker for each platform's limits | Ready |
 | [Sourcing check](plugins/newsroom-toolkit/skills/sourcing-check/SKILL.md) | Lists every claim, number and quote in a draft, shows which are sourced, and flags who needs a chance to respond. Flags only, never rewrites | Ready |
-| Article summaries | Short summaries with a required editor-approval step | Planned ([help wanted](../../issues)) |
+| [Article summaries](plugins/newsroom-toolkit/skills/article-summaries/SKILL.md) | Headline, 50-word, 150-word and key-fact summaries of a published story, with a checker that flags numbers and quotes not found in the story | Ready |
+| [Social posting](plugins/newsroom-toolkit/skills/social-posting/SKILL.md) | Posts or schedules editor-approved posts exactly as approved through the newsroom's connected tool, and logs each one. Refuses anything without a recorded approval | Ready |
+
+**Languages:** every skill works in the newsroom's language and treats translation as a separate step a fluent editor approves. The Monthly Dispatch prints its labels in English or Spanish, and more languages are one file away ([help wanted](../../issues)).
 
 ## Install
 
@@ -30,7 +33,7 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 2. Zip the skill folder you want, for example `plugins/newsroom-toolkit/skills/monthly-dispatch`.
 3. Upload the zip in the Skills section of Claude's settings.
 
-Then ask Claude something like *"Build this month's Monthly Dispatch from our published stories,"* *"Write social posts for this story,"* or *"Run a sourcing check on this draft."*
+Then ask Claude something like *"Build this month's Monthly Dispatch from our published stories,"* *"Write social posts for this story,"* *"Summarize this article for the newsletter,"* or *"Run a sourcing check on this draft."*
 
 ## Try the example
 

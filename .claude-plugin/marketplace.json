@@ -3,13 +3,13 @@
   "owner": { "name": "Joseph Jackson", "url": "https://github.com/JustJ3216" },
   "metadata": {
     "description": "Free Claude skills for small and local newsrooms.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "newsroom-toolkit",
       "source": "./plugins/newsroom-toolkit",
-      "description": "Skills that help small newsrooms turn published reporting into print editions and social posts, and check sourcing before publishing."
+      "description": "Skills that help small newsrooms turn published reporting into print editions, summaries and social posts, check sourcing, and publish approved posts."
     }
   ]
 }

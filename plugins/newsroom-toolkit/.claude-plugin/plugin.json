@@ -1,7 +1,7 @@
 {
   "name": "newsroom-toolkit",
-  "version": "0.2.0",
-  "description": "Skills that help small newsrooms turn published reporting into print editions and social posts, and check sourcing before publishing.",
+  "version": "0.3.0",
+  "description": "Skills that help small newsrooms turn published reporting into print editions, summaries and social posts, check sourcing, and publish approved posts.",
   "author": { "name": "Joseph Jackson", "url": "https://github.com/JustJ3216" },
   "homepage": "https://github.com/JustJ3216/newsroom-claude-toolkit",
   "repository": "https://github.com/JustJ3216/newsroom-claude-toolkit",
