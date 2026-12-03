@@ -17,6 +17,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 try:
     import markdown
@@ -68,17 +69,27 @@ def read_story(path):
 
 
 def slugify(text):
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "story"
 
 
-def story_html(meta, body, sid, url):
+def load_strings(lang):
+    table = json.loads((TEMPLATES / "strings.json").read_text(encoding="utf-8"))
+    langs = sorted(k for k in table if not k.startswith("_"))
+    if lang not in table or lang.startswith("_"):
+        sys.exit(f"language '{lang}' has no labels yet. Available: {', '.join(langs)}. "
+                 "Add it to templates/strings.json.")
+    return {**table["en"], **table[lang]}
+
+
+def story_html(meta, body, sid, url, t):
     kicker = f'<p class="kicker">{esc(meta["kicker"])}</p>' if meta.get("kicker") else ""
     dek = f'<p class="dek">{esc(meta["dek"])}</p>' if meta.get("dek") else ""
     byline = f'<p class="byline">{esc(meta["byline"])}</p>' if meta.get("byline") else ""
     qr = ""
     if url:
         qr = (f'<div class="story-qr">{qr_svg(url, 22)}'
-              f'<span>Full story and sources online</span></div>')
+              f'<span>{esc(t["full_story_online"])}</span></div>')
     return (f'<article class="story" id="{sid}">'
             f'<header class="story-head">{qr}{kicker}<h2>{esc(meta["headline"])}</h2>{dek}{byline}</header>'
             f'<div class="story-body">{md(body)}</div></article>')
@@ -89,9 +100,11 @@ def build(edition_path, html_only=False):
     root = edition_path.parent
     ed = json.loads(edition_path.read_text(encoding="utf-8"))
 
+    lang = str(ed.get("language", "en")).strip().lower()
+    t = load_strings(lang)
     pub = ed.get("publication", "Your Newsroom")
-    title = ed.get("edition_title", "Monthly Dispatch")
-    issue = f'Vol. {ed.get("volume", 1)}, No. {ed.get("number", 1)} · {ed.get("month", "")}'
+    title = ed.get("edition_title", t["edition_title"])
+    issue = f'{t["volume"]} {ed.get("volume", 1)}, {t["number"]} {ed.get("number", 1)} · {ed.get("month", "")}'
     site = ed.get("site_url", "")
     colors = ed.get("colors", {})
 
@@ -110,7 +123,7 @@ def build(edition_path, html_only=False):
     for i, item in enumerate(ed.get("lead_stories", [])):
         meta, body = read_story(root / item["file"])
         sid = f"s{i}-{slugify(meta['headline'])}"
-        stories.append(story_html(meta, body, sid, item.get("url")))
+        stories.append(story_html(meta, body, sid, item.get("url"), t))
         contents.append(f'<li><a href="#{sid}">{esc(meta["headline"])}</a></li>')
     if not stories:
         sys.exit("edition.json needs at least one entry in lead_stories")
@@ -125,23 +138,23 @@ def build(edition_path, html_only=False):
         f'<figure class="back-qr">{qr_svg(q["url"], 26)}<figcaption>{esc(q["label"])}</figcaption></figure>'
         for q in ed.get("back_qr", []))
 
-    digest_link = '<li><a href="#digest">Also This Month</a></li>' if digest else ""
+    digest_link = f'<li><a href="#digest">{esc(t["also_this_month"])}</a></li>' if digest else ""
     front_note = f'<div class="front-note">{front}</div>' if front else ""
     cover = (f'<section class="cover">'
              f'<div class="masthead"><h1>{esc(pub)}</h1><p class="edition">{esc(title)}</p>'
              f'<p class="issue">{esc(issue)}{(" · " + esc(site)) if site else ""}</p></div>'
-             f'<div class="cover-lead"><p class="kicker">{esc(lead_meta.get("kicker", "This month"))}</p>'
+             f'<div class="cover-lead"><p class="kicker">{esc(lead_meta.get("kicker", t["this_month"]))}</p>'
              f'<h2>{esc(lead_meta["headline"])}</h2><p class="dek">{esc(lead_meta.get("dek", ""))}</p></div>'
-             f'<nav class="contents"><h3>Inside</h3><ol>{"".join(contents)}{digest_link}</ol></nav>'
+             f'<nav class="contents"><h3>{esc(t["inside"])}</h3><ol>{"".join(contents)}{digest_link}</ol></nav>'
              f'{front_note}</section>')
 
     body = cover + "".join(stories)
     if digest:
-        body += f'<section class="digest" id="digest"><h2>Also This Month</h2>{digest}</section>'
+        body += f'<section class="digest" id="digest"><h2>{esc(t["also_this_month"])}</h2>{digest}</section>'
     if back or back_qrs:
         body += f'<section class="back">{back}<div class="back-qrs">{back_qrs}</div></section>'
 
-    doc = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+    doc = (f'<!DOCTYPE html><html lang="{esc(lang)}"><head><meta charset="utf-8">'
            f'<title>{esc(pub)} {esc(title)} — {esc(ed.get("month", ""))}</title>'
            f'<style>{css}</style></head><body>{body}</body></html>')
 

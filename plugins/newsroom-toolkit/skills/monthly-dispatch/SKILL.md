@@ -15,11 +15,12 @@ It's built from stories the newsroom **has already published**. This skill never
    - Publication name, website, and the edition's name (default "Monthly Dispatch")
    - Volume and number: No. 1 is the first edition; count up monthly
    - Paper size: US Letter (default) or A4 (set `"page_size": "A4"` in `edition.json`)
+   - Language: English (default) or Spanish (`"language": "es"`). Printed labels such as "Inside" and "Also This Month" come from `templates/strings.json`; add a language there. For two languages, build two editions.
    - Accent colour and kicker colour, if they have brand colours
    - Where the month's published stories live: a website news page, a folder of files, a CMS export
    - Back-page sections they want: how you report, how you're funded, where to follow, corrections
 2. Install the build tools: `pip install weasyprint markdown qrcode pypdf` (add `--break-system-packages` if pip asks). Video needs `ffmpeg` and `pdftoppm`.
-3. Copy `example/` to a new edition folder such as `ed-2026-11/`. The example shows every file the build reads.
+3. Copy `example/` (or `example-es/` for Spanish) to a new edition folder such as `ed-2026-11/`. The examples show every file the build reads.
 
 ## Format rules (defaults; the editor can change any of them)
 
@@ -29,6 +30,12 @@ It's built from stories the newsroom **has already published**. This skill never
 - Everything else from the month goes in **Also This Month**: a heading, 2–3 sentences, and the story's web address.
 - Opinion pieces keep their Opinion label. Drop "BREAKING:" and other time-sensitive labels in print.
 - Back page: how you report, how you're funded, where to follow you, with QR codes.
+
+## Languages
+
+- Write in the language the newsroom publishes the story in. Ask which languages they serve (for example English and Spanish) and keep it in their settings.
+- **Translation is a separate, reviewed step.** If the newsroom wants a version in another language, translate from the published story, keep names, numbers, dates and quotes exactly as published (translate quotes faithfully and mark them as translated if the newsroom's style asks for it), and have a fluent editor approve the translation before it is used. Never publish a machine translation unreviewed.
+- Link to the story in the same language when the newsroom has one; otherwise say the full story is in English (or the original language).
 
 ## Steps
 

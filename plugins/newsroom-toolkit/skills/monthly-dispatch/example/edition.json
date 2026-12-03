@@ -4,6 +4,7 @@
   "volume": 1,
   "number": 1,
   "month": "October 2026",
+  "language": "en",
   "page_size": "Letter",
   "site_url": "riverbendledger.example",
   "colors": { "accent": "#b8902f", "kicker": "#b22222" },

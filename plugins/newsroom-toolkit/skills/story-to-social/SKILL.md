@@ -14,6 +14,7 @@ Turns one **published** story into a set of social post drafts, one per platform
    - Which platforms they post to, and the account handles
    - House style: tone, whether they use emoji, standard hashtags (for example their town or outlet name)
    - Link rules: Instagram doesn't make caption links clickable, so ask whether to say "link in bio" or skip the link
+   - Languages: which languages they post in, and whether each platform gets one language, both in one post, or separate posts per language
 
 ## Rules
 
@@ -24,6 +25,13 @@ Turns one **published** story into a set of social post drafts, one per platform
 - **Sensitive stories** (crime, deaths, minors, health): no names or photos of minors, victims or people only accused unless the story itself names them, and flag the draft for extra editor review.
 - **Opinion pieces** say they are opinion.
 - **Labels:** drop "BREAKING" unless the editor asks for it and the news is minutes old.
+
+## Languages
+
+- Write in the language the newsroom publishes the story in. Ask which languages they serve (for example English and Spanish) and keep it in their settings.
+- **Translation is a separate, reviewed step.** If the newsroom wants a version in another language, translate from the published story, keep names, numbers, dates and quotes exactly as published (translate quotes faithfully and mark them as translated if the newsroom's style asks for it), and have a fluent editor approve the translation before it is used. Never publish a machine translation unreviewed.
+- Link to the story in the same language when the newsroom has one; otherwise say the full story is in English (or the original language).
+- Two languages in one post doubles its length; on X and Bluesky, prefer separate posts per language. Run the checker on each version.
 
 ## Platform guide
 
@@ -44,7 +52,7 @@ Limits live in `platforms.json`; update them there when a platform changes.
 2. Draft one post per platform from those facts, shaped as in the guide. Keep each post's lead fact the same across platforms so the story reads consistently.
 3. Save the drafts as `posts.json` (platform key → text, keys as in `platforms.json`) and run `python3 scripts/check_posts.py posts.json`. Fix anything marked OVER or "too many hashtags". A first line that runs past the preview is a warning; shorten it if you can.
 4. Check every fact in every post against the story one more time.
-5. Show the editor the drafts, the character counts, and any flagged sensitive points. Post nothing until they approve. If you have a scheduling or posting tool, schedule only what they approved, exactly as approved.
+5. Show the editor the drafts, the character counts, and any flagged sensitive points. Post nothing until they approve. Once approved, hand off to the `social-posting` skill, which posts or schedules them exactly as approved and logs each one.
 
 ## Example
 

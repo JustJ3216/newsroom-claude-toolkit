@@ -1,0 +1,21 @@
+{
+  "_note": "Printed labels for each language. To add a language, copy the \"en\" block, give it the language's code (fr, ht, pt, vi...), and translate the values. Have a fluent speaker check it.",
+  "en": {
+    "edition_title": "Monthly Dispatch",
+    "volume": "Vol.",
+    "number": "No.",
+    "inside": "Inside",
+    "also_this_month": "Also This Month",
+    "this_month": "This month",
+    "full_story_online": "Full story and sources online"
+  },
+  "es": {
+    "edition_title": "Resumen Mensual",
+    "volume": "Vol.",
+    "number": "Núm.",
+    "inside": "En esta edición",
+    "also_this_month": "También este mes",
+    "this_month": "Este mes",
+    "full_story_online": "Nota completa y fuentes en línea"
+  }
+}

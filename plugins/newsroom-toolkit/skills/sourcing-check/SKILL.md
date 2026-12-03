@@ -44,6 +44,11 @@ Check each of these, one row per claim:
 6. Fill in `templates/report.md`: summary counts, the **Needs attention** table first (anything not "Sourced"), then the full list, then right of reply, then what wasn't checked.
 7. Give the report to the editor. Don't edit the story file.
 
+## Languages
+
+- Write the report in the editor's language; quote claims exactly as they appear in the draft, in the draft's language.
+- If the reporter's notes or a source are in another language than the draft, check that translated quotes keep the meaning and say they're translated. Flag any translated quote you can't match to the original as "Check wording" for a fluent editor.
+
 ## Care points
 
 - Stories about crime, courts, minors, health or deaths: flag every name and every accusation for extra review, and check that charges are described as charges, not facts.
