@@ -3,7 +3,7 @@
   "owner": { "name": "Joseph Jackson", "url": "https://github.com/JustJ3216" },
   "metadata": {
     "description": "Free Claude skills for small and local newsrooms.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {

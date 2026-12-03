@@ -15,6 +15,7 @@ It was built at [Florida Man News Network](https://floridamannewsnetwork.com), a
 | [Sourcing check](plugins/newsroom-toolkit/skills/sourcing-check/SKILL.md) | Lists every claim, number and quote in a draft, shows which are sourced, and flags who needs a chance to respond. Flags only, never rewrites | Ready |
 | [Article summaries](plugins/newsroom-toolkit/skills/article-summaries/SKILL.md) | Headline, 50-word, 150-word and key-fact summaries of a published story, with a checker that flags numbers and quotes not found in the story | Ready |
 | [Social posting](plugins/newsroom-toolkit/skills/social-posting/SKILL.md) | Posts or schedules editor-approved posts exactly as approved through the newsroom's connected tool, and logs each one. Refuses anything without a recorded approval | Ready |
+| [Accountability ledger](plugins/newsroom-toolkit/skills/accountability-ledger/SKILL.md) | A Said / Did / Result / Gap promise tracker for officials, with a source for every claim and a recorded chance to respond. Builds a web page; refuses entries missing sources or right of reply | Ready |
 
 **Languages:** every skill works in the newsroom's language and treats translation as a separate step a fluent editor approves. The Monthly Dispatch prints its labels in English or Spanish, and more languages are one file away ([help wanted](../../issues)).
 
